@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>ユーザー編集</title>
+</head>
+<body>
+
+<h1>ユーザー編集</h1>
+
+<form th:action="@{/users/update}"
+      th:object="${userInfo}"
+      method="post">
+
+    ユーザーID：
+    <input type="text"
+           th:field="*{userId}"
+           readonly>
+    <br><br>
+
+    漢字姓：
+    <input type="text" th:field="*{kanjiSei}">
+    <br><br>
+
+    漢字名：
+    <input type="text" th:field="*{kanjiMei}">
+    <br><br>
+
+    かな姓：
+    <input type="text" th:field="*{kanaSei}">
+    <br><br>
+
+    かな名：
+    <input type="text" th:field="*{kanaMei}">
+    <br><br>
+
+    Email：
+    <input type="email" th:field="*{email}">
+    <br><br>
+
+    電話番号：
+    <input type="text" th:field="*{telephoneNum}">
+    <br><br>
+
+    性別：
+    <select th:field="*{sex}">
+        <option value="1">男</option>
+        <option value="2">女</option>
+        <option value="0">その他</option>
+    </select>
+    <br><br>
+
+    備考：
+    <textarea th:field="*{remark}"></textarea>
+    <br><br>
+
+    <input type="submit" value="更新">
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.ali.plaza.mapper.UserInfoMapper">
+
+    <select id="findAll"
+            resultType="jp.co.ali.plaza.entity.UserInfoEntity">
+        SELECT *
+        FROM mm_user_info
+    </select>
+
+    <select id="findByUserId"
+            parameterType="java.lang.String"
+            resultType="jp.co.ali.plaza.entity.UserInfoEntity">
+        SELECT *
+        FROM mm_user_info
+        WHERE user_id = #{userId}
+    </select>
+
+    <insert id="insert"
+            parameterType="jp.co.ali.plaza.entity.UserInfoEntity">
+        INSERT INTO mm_user_info
+        (
+            user_id,
+            kanji_sei,
+            kanji_mei,
+            kana_sei,
+            kana_mei,
+            email,
+            telephone_num,
+            sex,
+            remark,
+            record_creater,
+            record_create_date,
+            record_updater,
+            record_update_date,
+            last_update_program_id
+        )
+        VALUES
+        (
+            #{userId},
+            #{kanjiSei},
+            #{kanjiMei},
+            #{kanaSei},
+            #{kanaMei},
+            #{email},
+            #{telephoneNum},
+            #{sex},
+            #{remark},
+            #{recordCreater},
+            #{recordCreateDate},
+            #{recordUpdater},
+            #{recordUpdateDate},
+            #{lastUpdateProgramId}
+        )
+    </insert>
+
+    <update id="update"
+            parameterType="jp.co.ali.plaza.entity.UserInfoEntity">
+        UPDATE mm_user_info
+        SET
+            kanji_sei = #{kanjiSei},
+            kanji_mei = #{kanjiMei},
+            kana_sei = #{kanaSei},
+            kana_mei = #{kanaMei},
+            email = #{email},
+            telephone_num = #{telephoneNum},
+            sex = #{sex},
+            remark = #{remark},
+            record_updater = #{recordUpdater},
+            record_update_date = #{recordUpdateDate},
+            last_update_program_id = #{lastUpdateProgramId}
+        WHERE user_id = #{userId}
+    </update>
+
+    <delete id="deleteByUserId"
+            parameterType="java.lang.String">
+        DELETE FROM mm_user_info
+        WHERE user_id = #{userId}
+    </delete>
+
+</mapper>

@@ -1,0 +1,36 @@
+<table border="1">
+    <thead>
+        <tr>
+            <th>ユーザーID</th>
+            <th>漢字姓</th>
+            <th>漢字名</th>
+            <th>かな姓</th>
+            <th>かな名</th>
+            <th>Email</th>
+            <th>電話番号</th>
+            <th>性別</th>
+            <th>備考</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="user : ${userList}">
+            <td th:text="${user.userId}"></td>
+            <td th:text="${user.kanjiSei}"></td>
+            <td th:text="${user.kanjiMei}"></td>
+            <td th:text="${user.kanaSei}"></td>
+            <td th:text="${user.kanaMei}"></td>
+            <td th:text="${user.email}"></td>
+            <td th:text="${user.telephoneNum}"></td>
+            <td th:text="${user.sex}"></td>
+            <td th:text="${user.remark}"></td>
+
+            <td>
+                <a th:href="@{/users/edit/{userId}(userId=${user.userId})}">
+                    編集
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>

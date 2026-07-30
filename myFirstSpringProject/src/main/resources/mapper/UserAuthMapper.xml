@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.ali.plaza.mapper.UserAuthMapper">
+
+    <!-- 查询用户登录信息 -->
+    <select id="findByUserId"
+            parameterType="java.lang.String"
+            resultType="jp.co.ali.plaza.entity.UserInfoEntity">
+
+        SELECT
+            ui.user_id,
+            ui.kanji_sei,
+            ui.kanji_mei,
+            ui.kana_sei,
+            ui.kana_mei,
+            ui.email,
+            ui.telephone_num,
+            ui.sex,
+            ui.remark,
+            ua.password,
+            ua.nearest_login_date,
+            ua.today_login_failure_count,
+            ua.total_login_failure_count
+        FROM
+            mm_user_info ui
+        INNER JOIN
+            mm_user_auth ua
+        ON
+            ui.user_id = ua.user_id
+        WHERE
+            ui.user_id = #{userId}
+
+    </select>
+
+    <!-- 检查用户ID是否存在 -->
+    <select id="countByUserId"
+            parameterType="java.lang.String"
+            resultType="int">
+
+        SELECT
+            COUNT(*)
+        FROM
+            mm_user_auth
+        WHERE
+            user_id = #{userId}
+
+    </select>
+
+    <!-- 新增认证信息 -->
+    <insert id="insert"
+            parameterType="jp.co.ali.plaza.entity.UserAuthEntity">
+
+        INSERT INTO mm_user_auth (
+            user_id,
+            password,
+            nearest_login_date,
+            today_login_failure_count,
+            total_login_failure_count,
+            record_creater,
+            record_create_date,
+            record_updater,
+            record_update_date,
+            last_update_program_id
+        )
+        VALUES (
+            #{userId},
+            #{password},
+            #{nearestLoginDate},
+            #{todayLoginFailureCount},
+            #{totalLoginFailureCount},
+            #{recordCreater},
+            #{recordCreateDate},
+            #{recordUpdater},
+            #{recordUpdateDate},
+            #{lastUpdateProgramId}
+        )
+
+    </insert>
+
+    <!-- 登录成功 -->
+    <update id="updateLoginSuccess">
+
+        UPDATE
+            mm_user_auth
+        SET
+            nearest_login_date = #{now},
+            today_login_failure_count = 0
+        WHERE
+            user_id = #{userId}
+
+    </update>
+
+    <!-- 清空当天失败次数 -->
+    <update id="clearTodayLoginFailureCount">
+
+        UPDATE
+            mm_user_auth
+        SET
+            today_login_failure_count = 0,
+            nearest_login_date = #{now}
+        WHERE
+            user_id = #{userId}
+
+    </update>
+
+    <!-- 登录失败次数加1 -->
+    <update id="countUpLoginFailureCount">
+
+        UPDATE
+            mm_user_auth
+        SET
+            today_login_failure_count =
+                today_login_failure_count + 1,
+
+            total_login_failure_count =
+                total_login_failure_count + 1,
+
+            nearest_login_date = #{now}
+        WHERE
+            user_id = #{userId}
+
+    </update>
+
+</mapper>

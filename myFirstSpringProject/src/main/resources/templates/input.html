@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>登録入力画面</title>
+
+    <style>
+        .form-row {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: inline-block;
+            width: 150px;
+        }
+
+        .error {
+            color: red;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>登録入力画面</h1>
+
+<form th:action="@{/confirm}"
+      th:object="${registerForm}"
+      method="post">
+
+    <div class="form-row">
+        <label>ユーザーID：</label>
+
+        <input type="text"
+               th:field="*{userId}">
+
+        <span class="error"
+              th:errors="*{userId}">
+        </span>
+    </div>
+
+    <div class="form-row">
+        <label>パスワード：</label>
+
+        <input type="password"
+               th:field="*{password}">
+
+        <span class="error"
+              th:errors="*{password}">
+        </span>
+    </div>
+
+    <div class="form-row">
+        <label>漢字姓：</label>
+
+        <input type="text"
+               th:field="*{kanjiSei}">
+
+        <span class="error"
+              th:errors="*{kanjiSei}">
+        </span>
+    </div>
+
+    <div class="form-row">
+        <label>漢字名：</label>
+
+        <input type="text"
+               th:field="*{kanjiMei}">
+
+        <span class="error"
+              th:errors="*{kanjiMei}">
+        </span>
+    </div>
+
+    <div class="form-row">
+        <label>かな姓：</label>
+
+        <input type="text"
+               th:field="*{kanaSei}">
+
+        <span class="error"
+              th:errors="*{kanaSei}">
+        </span>
+    </div>
+
+    <div class="form-row">
+        <label>かな名：</label>
+
+        <input type="text"
+               th:field="*{kanaMei}">
+
+        <span class="error"
+              th:errors="*{kanaMei}">
+        </span>
+    </div>
+
+    <div class="form-row">
+        <label>メールアドレス：</label>
+
+        <input type="email"
+               th:field="*{email}">
+
+        <span class="error"
+              th:errors="*{email}">
+        </span>
+    </div>
+
+    <div class="form-row">
+        <label>電話番号：</label>
+
+        <input type="text"
+               th:field="*{telephoneNum}">
+
+        <span class="error"
+              th:errors="*{telephoneNum}">
+        </span>
+    </div>
+
+    <div class="form-row">
+        <label>性別：</label>
+
+        <select th:field="*{sex}">
+            <option value="">選択してください</option>
+            <option value="1">男</option>
+            <option value="2">女</option>
+            <option value="0">その他</option>
+        </select>
+
+        <span class="error"
+              th:errors="*{sex}">
+        </span>
+    </div>
+
+    <div class="form-row">
+        <label>備考：</label>
+
+        <input type="text"
+               th:field="*{remark}">
+    </div>
+
+    <button type="submit">確認</button>
+
+</form>
+
+</body>
+</html>
